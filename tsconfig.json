@@ -13,6 +13,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["packages/core/src", "packages/core/cli", "packages/core/test", "packages/native/build-host.ts", "examples"],
+  "include": ["packages/core/src", "packages/core/cli", "packages/core/test", "packages/native/build-host.ts", "examples", "scripts"],
   "exclude": ["**/node_modules", "**/build", "**/dist"]
 }

@@ -1,18 +1,20 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative, resolve, sep } from "node:path";
 
 export async function scaffold(directory: string) {
   const root = resolve(directory);
+  const core = resolve(import.meta.dirname, "..");
+  const installed: { releaseAsset?: string } = JSON.parse(await readFile(join(core, "package.json"), "utf8"));
+  const dependency = installed.releaseAsset ?? `file:${relative(root, core).split(sep).join("/")}`;
   await mkdir(root);
   await mkdir(join(root, "src"));
 
-  const core = resolve(import.meta.dirname, "..");
   const manifest = {
     name: "sdl-game",
     private: true,
     type: "module",
     scripts: { dev: "sdl-ts dev", build: "sdl-ts build" },
-    dependencies: { "@sdl-ts/core": `file:${relative(root, core).split(sep).join("/")}` }
+    dependencies: { "@sdl-ts/core": dependency }
   };
   await Promise.all([
     writeFile(join(root, "package.json"), JSON.stringify(manifest, null, 2) + "\n", { flag: "wx" }),

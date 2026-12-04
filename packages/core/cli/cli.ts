@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { command, option, positional, run, string, subcommands } from "cmd-ts";
 import { develop } from "./development.ts";
 import { copyNativeHost, getNativeHost } from "./native.ts";

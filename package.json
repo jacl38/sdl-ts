@@ -7,6 +7,7 @@
     "build": "bun run build:native",
     "build:native": "bun run --filter @sdl-ts/native build",
     "check": "tsc --noEmit && oxlint",
+    "release": "bun scripts/release.ts",
     "test": "bun test packages/core/test"
   },
   "devDependencies": {

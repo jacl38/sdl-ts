@@ -5,7 +5,7 @@
     "": {
       "name": "sdl-ts",
       "devDependencies": {
-        "@sdl-ts/core": "0.1.0",
+        "@sdl-ts/core": "workspace:*",
         "@stylistic/eslint-plugin": "^6.0.1",
         "@types/node": "22",
         "oxlint": "^1.96.0",
@@ -16,7 +16,7 @@
       "name": "@sdl-ts/example-movement",
       "version": "0.1.0",
       "dependencies": {
-        "@sdl-ts/core": "0.1.0",
+        "@sdl-ts/core": "workspace:*",
       },
     },
     "packages/core": {
