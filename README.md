@@ -1,5 +1,19 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# SDL TypeScript Engine
 
-# sdl-ts
+An entity-component-system (ECS) game engine with TypeScript scripting and an SDL backend.
 
-Created in [T3 Code](https://t3.codes).
+## Engine workspaces
+
+- [Core](packages/core) provides the ECS, scripting APIs, engine modules, and CLI.
+- [Native](packages/native) builds the SDL host that runs games.
+
+## Build
+
+```sh
+bun install
+bun run build:native
+```
+
+## Example
+
+[Movement](examples/movement/README.md) shows keyboard movement and dashing in a small 2D scene.

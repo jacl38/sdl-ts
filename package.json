@@ -1,0 +1,22 @@
+{
+  "name": "sdl-ts",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "examples/*"],
+  "scripts": {
+    "build": "bun run build:native",
+    "build:native": "bun run --filter @sdl-ts/native build",
+    "check": "tsc --noEmit && oxlint",
+    "test": "bun test packages/core/test"
+  },
+  "devDependencies": {
+    "@sdl-ts/core": "workspace:*",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "22",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

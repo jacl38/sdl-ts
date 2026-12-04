@@ -1,0 +1,11 @@
+{
+  "name": "@sdl-ts/example-movement",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sdl-ts dev",
+    "build": "sdl-ts build"
+  },
+  "dependencies": { "@sdl-ts/core": "0.1.0" }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@sdl-ts/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "sdl-ts": "./cli/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./2d": "./src/rendering/index.ts",
+    "./input/keyboard": "./src/input/keyboard.ts",
+    "./config": "./cli/config.ts"
+  },
+  "dependencies": {
+    "cmd-ts": "^0.15.0",
+    "esbuild": "^0.28.2"
+  }
+}
