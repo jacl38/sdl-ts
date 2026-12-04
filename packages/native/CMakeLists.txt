@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.28)
 project(sdl_ts LANGUAGES C)
 
+if(POLICY CMP0168)
+  cmake_policy(SET CMP0168 NEW)
+endif()
+
 include(FetchContent)
 option(SDLTS_USE_SYSTEM_SDL "Use a preconfigured SDL3 package instead of downloading SDL" OFF)
 
@@ -24,14 +28,14 @@ else()
   FetchContent_MakeAvailable(SDL3)
 endif()
 
-set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "Build QuickJS examples")
-# QuickJS-NG 0.15.0
-FetchContent_Declare(quickjs
-  URL https://codeload.github.com/quickjs-ng/quickjs/tar.gz/433941b99fb3c5e7f98b7ebd78727972bcf467ee
-  URL_HASH SHA256=ecfb5211b82c1f3bf30e07f20f906f13f857e3f795cb220933009c82e5574db2
-  EXCLUDE_FROM_ALL
-)
-FetchContent_MakeAvailable(quickjs)
+include(cmake/QuickJS.cmake)
+if(SDLTS_QUICKJS_ARCHIVE)
+  sdlts_import_quickjs("${SDLTS_QUICKJS_ARCHIVE}" "${SDLTS_QUICKJS_SOURCE}")
+else()
+  set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "Build QuickJS examples")
+  FetchContent_Declare(quickjs ${SDLTS_QUICKJS_DOWNLOAD} EXCLUDE_FROM_ALL)
+  FetchContent_MakeAvailable(quickjs)
+endif()
 
 add_executable(sdl-ts src/application.c src/script.c src/renderer.c)
 target_compile_features(sdl-ts PRIVATE c_std_11)
